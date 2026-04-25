@@ -54,16 +54,7 @@ export default function App() {
     }
   };
 
-  const handleExport = () => {
-    const config = { modelId, gpuCount, settings };
-    const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "vllm-config.json";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+
 
   return (
     <div
@@ -116,12 +107,6 @@ export default function App() {
           <span style={{ fontSize: 11, color: "var(--text-muted)", marginRight: 4 }}>
             vLLM deployment calculator
           </span>
-          <button id="export-json-btn" className="btn-ghost" onClick={handleExport}>
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-              <path d="M8 11V3M4 8l4 4 4-4M2 14h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Export JSON
-          </button>
         </div>
       </header>
 
