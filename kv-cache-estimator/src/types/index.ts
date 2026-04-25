@@ -1,4 +1,5 @@
 export type Precision = "fp32" | "fp16" | "bf16" | "int8" | "int4";
+export type Quantization = "none" | "awq" | "gptq" | "bitsandbytes" | "marlin" | "fp8";
 
 export type ParameterCountSource = "api" | "config" | "manual" | "estimated" | "unknown";
 
@@ -30,9 +31,17 @@ export type GPU = {
 export type InferenceSettings = {
   precision: Precision;
   kvPrecision?: Precision;
+  quantization?: Quantization;
   concurrentUsers: number;
   maxModelLen?: number;
   extraBufferRatio?: number;
+  
+  // Advanced features
+  enablePrefixCaching?: boolean;
+  blockSize?: number;
+  enableChunkedPrefill?: boolean;
+  maxNumBatchedTokens?: number;
+  gpuMemoryUtilization?: number | "auto";
 };
 
 export type MemoryBreakdown = {

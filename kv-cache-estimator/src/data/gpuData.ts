@@ -1,30 +1,6 @@
 import type { GPU } from "../types";
 
 export const gpuData: Record<string, GPU[]> = {
-  "Ada Lovelace": [
-    {
-      architecture: "Ada Lovelace",
-      model: "L40 / L40S",
-      memoryType: "GDDR6",
-      totalPhysicalMB: 49152,
-      totalPhysicalGB: "48GB",
-      estOverheadMB: 280,
-      availableVRAMMB: 48872,
-      availableVRAMGB: "47.73GB",
-      eccStrategy: "Inline",
-    },
-    {
-      architecture: "Ada Lovelace",
-      model: "L4",
-      memoryType: "GDDR6",
-      totalPhysicalMB: 24576,
-      totalPhysicalGB: "24GB",
-      estOverheadMB: 180,
-      availableVRAMMB: 24396,
-      availableVRAMGB: "23.82GB",
-      eccStrategy: "Inline",
-    },
-  ],
   "Rubin (2026)": [
     {
       architecture: "Rubin (2026)",
@@ -86,6 +62,41 @@ export const gpuData: Record<string, GPU[]> = {
       eccStrategy: "HBM-Native",
     },
   ],
+  "Ada Lovelace": [
+    {
+      architecture: "Ada Lovelace",
+      model: "L40 / L40S",
+      memoryType: "GDDR6",
+      totalPhysicalMB: 49152,
+      totalPhysicalGB: "48GB",
+      estOverheadMB: 280,
+      availableVRAMMB: 48872,
+      availableVRAMGB: "47.73GB",
+      eccStrategy: "Inline",
+    },
+    {
+      architecture: "Ada Lovelace",
+      model: "L4",
+      memoryType: "GDDR6",
+      totalPhysicalMB: 24576,
+      totalPhysicalGB: "24GB",
+      estOverheadMB: 180,
+      availableVRAMMB: 24396,
+      availableVRAMGB: "23.82GB",
+      eccStrategy: "Inline",
+    },
+    {
+      architecture: "Ada Lovelace",
+      model: "RTX 4090",
+      memoryType: "GDDR6X",
+      totalPhysicalMB: 24576,
+      totalPhysicalGB: "24GB",
+      estOverheadMB: 180,
+      availableVRAMMB: 24396,
+      availableVRAMGB: "23.82GB",
+      eccStrategy: "None",
+    },
+  ],
   Ampere: [
     {
       architecture: "Ampere",
@@ -100,6 +111,17 @@ export const gpuData: Record<string, GPU[]> = {
     },
     {
       architecture: "Ampere",
+      model: "A100 (40GB)",
+      memoryType: "HBM2",
+      totalPhysicalMB: 40960,
+      totalPhysicalGB: "40GB",
+      estOverheadMB: 320,
+      availableVRAMMB: 40640,
+      availableVRAMGB: "39.69GB",
+      eccStrategy: "HBM-Native",
+    },
+    {
+      architecture: "Ampere",
       model: "A40",
       memoryType: "GDDR6",
       totalPhysicalMB: 49152,
@@ -109,7 +131,42 @@ export const gpuData: Record<string, GPU[]> = {
       availableVRAMGB: "47.69GB",
       eccStrategy: "Inline",
     },
+    {
+      architecture: "Ampere",
+      model: "RTX 3090",
+      memoryType: "GDDR6X",
+      totalPhysicalMB: 24576,
+      totalPhysicalGB: "24GB",
+      estOverheadMB: 180,
+      availableVRAMMB: 24396,
+      availableVRAMGB: "23.82GB",
+      eccStrategy: "None",
+    },
   ],
+  Volta: [
+    {
+      architecture: "Volta",
+      model: "V100 (32GB)",
+      memoryType: "HBM2",
+      totalPhysicalMB: 32768,
+      totalPhysicalGB: "32GB",
+      estOverheadMB: 250,
+      availableVRAMMB: 32518,
+      availableVRAMGB: "31.76GB",
+      eccStrategy: "Software",
+    },
+    {
+      architecture: "Volta",
+      model: "V100 (16GB)",
+      memoryType: "HBM2",
+      totalPhysicalMB: 16384,
+      totalPhysicalGB: "16GB",
+      estOverheadMB: 180,
+      availableVRAMMB: 16204,
+      availableVRAMGB: "15.82GB",
+      eccStrategy: "Software",
+    },
+  ]
 };
 
 export const flatGpuData: GPU[] = Object.values(gpuData).flat();

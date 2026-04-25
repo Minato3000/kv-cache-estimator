@@ -4,46 +4,68 @@ type GPUSelectorProps = {
   gpus: GPU[];
   selectedGpu: GPU | null;
   onSelect: (gpu: GPU) => void;
+  gpuCount: number;
+  onCountChange: (count: number) => void;
 };
 
 export function GPUSelector({
   gpus,
   selectedGpu,
   onSelect,
+  gpuCount,
+  onCountChange,
 }: GPUSelectorProps) {
   return (
-    <div className="border border-slate-700 bg-slate-900 p-4 rounded-sm shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-      <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-        GPU Selector
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M3 4h10a1 1 0 011 1v6a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="var(--accent-1)" strokeWidth="1.5" />
+          <path d="M6 7h4v2H6z" stroke="var(--accent-1)" strokeWidth="1.5" />
+        </svg>
+        <span className="label-xs">Hardware Setup</span>
       </div>
 
-      <select
-        value={selectedGpu?.model ?? ""}
-        onChange={(e) => {
-          const next = gpus.find((gpu) => gpu.model === e.target.value);
-          if (next) onSelect(next);
-        }}
-        className="w-full mt-3 bg-slate-950 border border-slate-700 px-3 py-2 rounded-sm text-slate-100 outline-none focus:border-blue-500"
-      >
-        {gpus.map((gpu) => (
-          <option key={gpu.model} value={gpu.model}>
-            {gpu.architecture} - {gpu.model} ({gpu.availableVRAMGB})
-          </option>
-        ))}
-      </select>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <select
+          className="input select"
+          style={{ flex: "1 1 150px" }}
+          value={selectedGpu?.model ?? ""}
+          onChange={(e) => {
+            const next = gpus.find((gpu) => gpu.model === e.target.value);
+            if (next) onSelect(next);
+          }}
+        >
+          {gpus.map((gpu) => (
+            <option key={gpu.model} value={gpu.model}>
+              {gpu.architecture} - {gpu.model} ({gpu.availableVRAMGB})
+            </option>
+          ))}
+        </select>
 
-      {selectedGpu ? (
-        <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div className="border border-slate-700 p-3 rounded-sm bg-slate-950">
-            <div className="text-slate-400">Memory Type</div>
-            <div className="mt-1 text-slate-100 font-medium">{selectedGpu.memoryType}</div>
+        <select
+          className="input select"
+          style={{ width: 80, flex: "0 0 80px", paddingLeft: 12 }}
+          value={gpuCount}
+          onChange={(e) => onCountChange(Number(e.target.value))}
+        >
+          {[1, 2, 4, 8].map((c) => <option key={c} value={c}>x{c}</option>)}
+        </select>
+      </div>
+
+      {selectedGpu && (
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <div className="stat-chip" style={{ flex: "1 1 100px", padding: "10px 12px" }}>
+            <div className="chip-label">Memory</div>
+            <div className="chip-value" style={{ fontSize: 13 }}>{selectedGpu.memoryType}</div>
           </div>
-          <div className="border border-slate-700 p-3 rounded-sm bg-slate-950">
-            <div className="text-slate-400">Available VRAM</div>
-            <div className="mt-1 text-slate-100 font-medium">{selectedGpu.availableVRAMGB}</div>
+          <div className="stat-chip" style={{ flex: "1 1 100px", padding: "10px 12px" }}>
+            <div className="chip-label">Total VRAM</div>
+            <div className="chip-value" style={{ fontSize: 13, color: "var(--accent-3)" }}>
+              {(parseFloat(selectedGpu.availableVRAMGB) * gpuCount).toFixed(2)}GB
+            </div>
           </div>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

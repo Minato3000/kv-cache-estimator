@@ -7,10 +7,11 @@ const infoCache: Record<string, HuggingFaceModelInfo> = {};
 const configCache: Record<string, any> = {};
 const jsonCache: Record<string, any> = {};
 
-function buildHeaders(useAuth = false) {
-  const token = (import.meta.env.VITE_HF_TOKEN || "").trim();
+function buildHeaders(useAuth = false, userToken?: string) {
+  const envToken = (import.meta.env.VITE_HF_TOKEN || "").trim();
+  const token = userToken?.trim() || envToken;
 
-  console.log("HF token present:", Boolean(token), "length:", token.length);
+//   console.log("HF token present:", Boolean(token), "length:", token.length);
 
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -112,11 +113,11 @@ function extractModelParameters(config: any) {
   };
 }
 
-async function fetchJson(url: string, useAuth = false) {
+async function fetchJson(url: string, useAuth = false, token?: string) {
   const cacheKey = `${useAuth ? "auth:" : "anon:"}${url}`;
   if (jsonCache[cacheKey]) return jsonCache[cacheKey];
 
-  const headers = buildHeaders(useAuth);
+  const headers = buildHeaders(useAuth, token);
   const response = await fetch(url, { headers });
 
   if (!response.ok) {
@@ -126,7 +127,7 @@ async function fetchJson(url: string, useAuth = false) {
       useAuth,
       status: response.status,
       statusText: response.statusText,
-      tokenPresent: Boolean((import.meta.env.VITE_HF_TOKEN || "").trim()),
+      tokenPresent: Boolean(token || (import.meta.env.VITE_HF_TOKEN || "").trim()),
       body,
     });
     throw new Error(`HTTP ${response.status}: ${response.statusText}`);
@@ -137,14 +138,14 @@ async function fetchJson(url: string, useAuth = false) {
   return data;
 }
 
-async function fetchModelInfo(modelId: string): Promise<HuggingFaceModelInfo | null> {
+async function fetchModelInfo(modelId: string, token?: string): Promise<HuggingFaceModelInfo | null> {
   if (infoCache[modelId]) return infoCache[modelId];
 
   const url = `${HF_API_BASE}/${modelId}`;
 
   try {
     const response = await fetch(url, {
-      headers: buildHeaders(true),
+      headers: buildHeaders(true, token),
     });
 
     if (!response.ok) {
@@ -159,7 +160,7 @@ async function fetchModelInfo(modelId: string): Promise<HuggingFaceModelInfo | n
   }
 }
 
-async function fetchRepoConfig(modelId: string) {
+async function fetchRepoConfig(modelId: string, token?: string) {
   if (configCache[modelId]) return configCache[modelId];
 
   const candidates = [
@@ -173,7 +174,7 @@ async function fetchRepoConfig(modelId: string) {
 
   for (const candidate of candidates) {
     try {
-      const config = await fetchJson(candidate.url, candidate.useAuth);
+      const config = await fetchJson(candidate.url, candidate.useAuth, token);
       configCache[modelId] = config;
       return config;
     } catch (error) {
@@ -293,7 +294,7 @@ function resolveParameterCountFromModelId(modelId: string): {
   };
 }
 
-export async function fetchHFModelMetadata(modelId: string): Promise<ModelMetadata> {
+export async function fetchHFModelMetadata(modelId: string, token?: string): Promise<ModelMetadata> {
   const cleanedModelId = modelId.trim();
 
   if (!cleanedModelId) {
@@ -301,11 +302,11 @@ export async function fetchHFModelMetadata(modelId: string): Promise<ModelMetada
   }
 
   // fetch config first, because this is what your working JSX version depended on
-  const repoConfig = await fetchRepoConfig(cleanedModelId);
+  const repoConfig = await fetchRepoConfig(cleanedModelId, token);
   const extracted = extractModelParameters(repoConfig);
 
   // model info is optional / best-effort only
-  const info = await fetchModelInfo(cleanedModelId);
+  const info = await fetchModelInfo(cleanedModelId, token);
 
   let paramInfo = resolveParameterCountFromApi(info);
 

@@ -57,7 +57,8 @@ export function calculateKVCacheBytes(metadata: ModelMetadata, settings: Inferen
 export function calculateMemoryBreakdown(
   metadata: ModelMetadata,
   settings: InferenceSettings,
-  gpu: GPU | null
+  gpu: GPU | null,
+  gpuCount: number = 1
 ): MemoryBreakdown {
   const warnings: string[] = [];
 
@@ -77,7 +78,7 @@ export function calculateMemoryBreakdown(
   const bufferRatio = settings.extraBufferRatio ?? 1.0;
   const totalBytes = rawTotalBytes * bufferRatio;
 
-  const availableBytes = gpu ? mbToBytes(gpu.availableVRAMMB) : 0;
+  const availableBytes = gpu ? mbToBytes(gpu.availableVRAMMB) * gpuCount : 0;
   const remainingBytes = gpu ? availableBytes - totalBytes : 0;
   const headroomRatio = gpu && availableBytes > 0 ? remainingBytes / availableBytes : 0;
 

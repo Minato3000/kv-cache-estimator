@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#0F0F0F" />
+  <rect x="15" y="15" width="70" height="70" rx="15" fill="url(#grad)" />
+  <!-- A sleek minimal 'V' / Memory pattern -->
+  <path d="M 30 35 L 50 65 L 70 35" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M 40 35 L 50 50 L 60 35" stroke="rgba(255,255,255,0.5)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005B41" />
+      <stop offset="100%" stop-color="#008170" />
+    </linearGradient>
+  </defs>
+</svg>
